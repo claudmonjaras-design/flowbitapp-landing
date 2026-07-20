@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Flowbit — Tu dinero, tu Google Sheet</title>
+  <meta name="description" content="Flowbit es la app de finanzas personales que guarda tus datos en tu propio Google Sheet. Sin servidores, sin complicaciones.">
+  <meta property="og:title" content="Flowbit — Tu dinero, tu Google Sheet">
+  <meta property="og:description" content="Registra gastos, ingresos e inversiones. Tus datos viven en tu Google Sheet, no en nuestros servidores.">
+  <meta property="og:image" content="https://flowbitapp.com/og-image.png">
+  <!-- og:image pendiente: subir og-image.png a Vercel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script async src="https://tally.so/widgets/embed.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f2ede4;
+      --ink: #1a1812;
+      --red: #d42b1e;
+      --orange: #e87a20;
+      --green: #2d7a4f;
+      --muted: #8a8478;
+      --border: #d8d2c8;
+      --white: #ffffff;
+      --radius: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1.5px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--red);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--ink); font-size: 11px; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: 0.08em; display: block; margin-top: -4px; }
+    .nav-cta {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--red); }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding-top: 56px;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-left: 24px;
+      padding-right: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 16vw, 130px);
+      line-height: 0.9;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(22px, 5vw, 38px);
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+    .hero-desc strong { color: var(--ink); font-weight: 600; }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      padding: 14px 40px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--ink); }
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 56px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--green);
+      background: rgba(45,122,79,0.1);
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero-badge i { font-size: 14px; }
+
+    /* Phone mockup carousel */
+    .phone-row {
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+      max-width: 900px;
+      overflow: hidden;
+    }
+    .phone-frame {
+      flex-shrink: 0;
+      width: 200px;
+      border-radius: 28px;
+      border: 2.5px solid var(--ink);
+      overflow: hidden;
+      box-shadow: 4px 4px 0 var(--ink);
+      background: var(--ink);
+      transition: transform 0.3s;
+    }
+    .phone-frame:hover { transform: translateY(-4px); }
+    .phone-frame.center {
+      width: 230px;
+      border-radius: 32px;
+      box-shadow: 6px 6px 0 var(--ink);
+      z-index: 2;
+    }
+    .phone-frame.side {
+      opacity: 0.7;
+      transform: scale(0.95);
+    }
+    .phone-frame img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ─── PRIVACY STATEMENT ─── */
+    .privacy-statement {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 64px 24px;
+      text-align: center;
+    }
+    .privacy-statement .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .privacy-statement h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 8vw, 72px);
+      line-height: 1.0;
+      margin-bottom: 20px;
+    }
+    .privacy-statement h2 span { color: var(--orange); }
+    .privacy-statement p {
+      font-size: 16px;
+      color: rgba(242,237,228,0.7);
+      max-width: 520px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+    .privacy-pills {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(242,237,228,0.2);
+      color: var(--cream);
+    }
+    .pill i { font-size: 15px; color: var(--green); }
+
+    /* ─── VALUE PROPS ─── */
+    .section {
+      padding: 80px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 6vw, 56px);
+      line-height: 1.0;
+      margin-bottom: 48px;
+    }
+    .section-title span { color: var(--red); }
+
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .prop-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .prop-card:hover { transform: translateY(-3px); border-color: var(--ink); }
+    .prop-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .prop-icon.red { background: rgba(212,43,30,0.1); color: var(--red); }
+    .prop-icon.orange { background: rgba(232,122,32,0.1); color: var(--orange); }
+    .prop-icon.green { background: rgba(45,122,79,0.1); color: var(--green); }
+    .prop-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .prop-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── FEATURES ─── */
+    .features-section {
+      background: var(--ink);
+      padding: 80px 24px;
+    }
+    .features-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .features-section .section-label { color: var(--orange); }
+    .features-section .section-title { color: var(--cream); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .feature-item {
+      background: rgba(242,237,228,0.06);
+      border: 1.5px solid rgba(242,237,228,0.12);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .feature-item:hover {
+      background: rgba(242,237,228,0.1);
+      border-color: rgba(242,237,228,0.3);
+    }
+    .feature-item i {
+      font-size: 22px;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+    .feature-item span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 16px;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── SCREENSHOTS SHOWCASE ─── */
+    .showcase-section {
+      padding: 80px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .screenshot-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    .screenshot-pair.reverse { direction: rtl; }
+    .screenshot-pair.reverse > * { direction: ltr; }
+    .screenshot-text h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(28px, 5vw, 44px);
+      margin-bottom: 12px;
+      line-height: 1.05;
+    }
+    .screenshot-text h3 span { color: var(--red); }
+    .screenshot-text p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .screenshot-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 16px;
+    }
+    .screenshot-img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 24px;
+      border: 2px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .how-section {
+      background: var(--ink);
+      padding: 80px 24px;
+    }
+    .how-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .how-section .section-label { color: var(--orange); }
+    .how-section .section-title { color: var(--cream); margin-bottom: 56px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      position: relative;
+    }
+    .step {
+      background: rgba(242,237,228,0.05);
+      border: 1.5px solid rgba(242,237,228,0.12);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: var(--red);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .step h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--cream);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .step p {
+      font-size: 14px;
+      color: rgba(242,237,228,0.6);
+      line-height: 1.6;
+    }
+
+    /* ─── CTA FINAL ─── */
+    .cta-section {
+      padding: 100px 24px;
+      text-align: center;
+    }
+    .cta-section .section-label { margin-bottom: 16px; }
+    .cta-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(40px, 9vw, 80px);
+      line-height: 1.0;
+      margin-bottom: 16px;
+    }
+    .cta-section h2 span { color: var(--red); }
+    .cta-section p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 420px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    .store-badges {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 8px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+    }
+    .store-badge i { font-size: 18px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 40px 24px;
+      text-align: center;
+      border-top: 2px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--red);
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(242,237,228,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(242,237,228,0.4);
+    }
+
+
+    /* ─── PHONE MOCKUPS ─── */
+    .mockup-screen {
+      background: var(--cream);
+      padding: 16px 12px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ms-header { text-align: left; }
+    .ms-title-red { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--red); letter-spacing: 0.05em; }
+    .ms-subtitle { font-size: 9px; color: var(--muted); letter-spacing: 0.12em; border-top: 1px solid var(--border); padding-top: 3px; margin-top: 2px; }
+    .ms-balance-block { background: var(--ink); border-radius: 8px; padding: 12px; }
+    .ms-balance-label { font-size: 9px; color: rgba(242,237,228,0.5); letter-spacing: 0.1em; }
+    .ms-balance-amount { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--cream); margin-top: 2px; }
+    .ms-balance-sub { font-size: 8px; color: rgba(242,237,228,0.4); letter-spacing: 0.08em; }
+    .ms-tabs { display: flex; gap: 4px; }
+    .ms-tab { font-family: 'Bebas Neue', sans-serif; font-size: 10px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--white); color: var(--ink); letter-spacing: 0.04em; }
+    .ms-tab.active { background: var(--ink); color: var(--cream); }
+    .ms-cats { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .ms-cat { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 8px 6px; text-align: center; font-size: 8px; font-weight: 600; letter-spacing: 0.04em; display: flex; flex-direction: column; gap: 3px; align-items: center; }
+    .ms-cat span { font-size: 7px; color: var(--muted); }
+    .ms-register-btn { background: var(--ink); color: var(--cream); font-family: 'Bebas Neue', sans-serif; font-size: 14px; text-align: center; padding: 10px; border-radius: 8px; letter-spacing: 0.06em; margin-top: auto; }
+    .ms-chart-area, .ms-donut-area { background: var(--white); border-radius: 8px; padding: 10px; }
+    .ms-label { font-family: 'Bebas Neue', sans-serif; font-size: 11px; color: var(--red); letter-spacing: 0.05em; }
+    .ms-accounts { background: var(--white); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 3px; }
+    .ms-account-row { display: flex; justify-content: space-between; font-size: 9px; font-weight: 600; margin-top: 5px; }
+    .ms-acc-amt { color: var(--green); }
+    .ms-acc-bar { background: var(--border); border-radius: 2px; height: 4px; margin-top: 2px; }
+    .ms-acc-fill { height: 4px; border-radius: 2px; }
+    .ms-upcoming { background: rgba(232,122,32,0.1); border: 1px solid var(--orange); border-radius: 8px; padding: 8px 10px; }
+
+    /* ─── MOCKUP CARDS (showcase) ─── */
+    .mockup-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      max-width: 360px;
+      margin: 0 auto;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .mc-label { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 0.06em; color: var(--muted); }
+    .mc-big-num { font-family: 'Bebas Neue', sans-serif; font-size: 40px; color: var(--green); line-height: 1; margin: 4px 0; }
+    .mc-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 12px; }
+    .mc-divider { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+    .mc-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+    .mc-val { font-weight: 700; font-size: 12px; }
+    .mc-val.green { color: var(--green); }
+    .mc-val.red { color: var(--red); }
+    .mc-bar { background: var(--border); border-radius: 3px; height: 6px; margin-bottom: 10px; }
+    .mc-fill { height: 6px; border-radius: 3px; }
+    .mc-top-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+    .mc-fixed-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .mc-fixed-row:last-child { border-bottom: none; }
+    .mc-icon { font-size: 20px; flex-shrink: 0; }
+    .mc-fixed-info { flex: 1; }
+    .mc-fixed-name { font-size: 12px; font-weight: 700; letter-spacing: 0.03em; }
+    .mc-fixed-date { font-size: 10px; color: var(--orange); font-weight: 600; margin-top: 1px; }
+    .mc-badge { background: var(--ink); color: var(--cream); font-size: 8px; padding: 1px 5px; border-radius: 3px; letter-spacing: 0.06em; vertical-align: middle; margin-left: 4px; }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .phone-row .phone-frame.side { display: none; }
+      .phone-row .phone-frame.center { width: 260px; }
+      .screenshot-pair {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+      }
+      .screenshot-pair.reverse { direction: ltr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-cta-group { flex-direction: column; align-items: stretch; text-align: center; }
+      .btn-primary, .btn-secondary { text-align: center; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">
+    FLOWBIT
+    <span>PERSONAL FINANCE</span>
+  </a>
+  <button class="nav-cta" data-tally-open="Np9XR0" data-tally-layout="modal" data-tally-width="350" data-tally-emoji-text="👋" data-tally-emoji-animation="wave" data-tally-form-events-forwarding="1">QUIERO ACCESO →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">PERSONAL FINANCE TRACKER</div>
+  <div class="hero-badge fade-up">
+    🛡️
+    Tus datos nunca salen de tu Google Drive
+  </div>
+  <h1 class="hero-title bebas fade-up delay-1">FLOWBIT</h1>
+  <p class="hero-subtitle fade-up delay-2">Controla tu dinero.<br>Sin servidores ajenos.</p>
+  <p class="hero-desc fade-up delay-2">
+    Registra gastos, ingresos e inversiones. Todo se guarda en <strong>tu propio Google Sheet</strong> — Flowbit nunca toca tus datos.
+  </p>
+  <div class="hero-cta-group fade-up delay-3">
+    <button class="btn-primary" data-tally-open="Np9XR0" data-tally-layout="modal" data-tally-width="350" data-tally-emoji-text="👋" data-tally-emoji-animation="wave" data-tally-form-events-forwarding="1">
+      🔓
+      QUIERO ACCESO
+    </button>
+    <a href="#como-funciona" class="btn-secondary">¿Cómo funciona?</a>
+  </div>
+
+  <div class="phone-row fade-up delay-3">
+    <div class="phone-frame side">
+      <div class="mockup-screen">
+        <div class="ms-header">
+          <div class="ms-title-red">FLOWBIT</div>
+          <div class="ms-subtitle">TRACKER — 2026</div>
+        </div>
+        <div class="ms-chart-area">
+          <div class="ms-label">GASTOS VS INGRESOS</div>
+          <svg viewBox="0 0 180 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;margin-top:8px;">
+            <polyline points="10,80 40,80 70,60 100,30 130,10 160,25" fill="none" stroke="#d42b1e" stroke-width="2.5" stroke-linecap="round"/>
+            <polyline points="10,80 40,75 70,65 100,45 130,20 160,35" fill="none" stroke="#2d7a4f" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="10" y1="85" x2="165" y2="85" stroke="#d8d2c8" stroke-width="1"/>
+          </svg>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:6px;">
+            <span style="font-size:9px;color:#d42b1e;font-weight:600;">■ GASTOS</span>
+            <span style="font-size:9px;color:#2d7a4f;font-weight:600;">■ INGRESOS</span>
+          </div>
+        </div>
+        <div class="ms-donut-area">
+          <div class="ms-label">DISTRIBUCIÓN DEL MES</div>
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width:90px;display:block;margin:8px auto 0;">
+            <circle cx="50" cy="50" r="35" fill="none" stroke="#e87a20" stroke-width="16" stroke-dasharray="70 110" stroke-dashoffset="0"/>
+            <circle cx="50" cy="50" r="35" fill="none" stroke="#2d7a4f" stroke-width="16" stroke-dasharray="50 130" stroke-dashoffset="-70"/>
+            <circle cx="50" cy="50" r="35" fill="none" stroke="#d42b1e" stroke-width="16" stroke-dasharray="40 140" stroke-dashoffset="-120"/>
+            <circle cx="50" cy="50" r="35" fill="none" stroke="#8a8478" stroke-width="16" stroke-dasharray="20 160" stroke-dashoffset="-160"/>
+            <text x="50" y="46" text-anchor="middle" font-size="7" fill="#8a8478">TOTAL</text>
+            <text x="50" y="57" text-anchor="middle" font-size="9" font-weight="bold" fill="#1a1812">S/1,840</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="phone-frame center">
+      <div class="mockup-screen">
+        <div class="ms-header">
+          <div class="ms-title-red">FLOWBIT</div>
+          <div class="ms-subtitle">TRACKER — 2026</div>
+        </div>
+        <div class="ms-balance-block">
+          <div class="ms-balance-label">BALANCE DISPONIBLE</div>
+          <div class="ms-balance-amount">S/ 2,840.00</div>
+          <div class="ms-balance-sub">CUENTA PRINCIPAL</div>
+        </div>
+        <div class="ms-tabs">
+          <div class="ms-tab active">GASTO</div>
+          <div class="ms-tab">INGRESO</div>
+          <div class="ms-tab">INVERTIR</div>
+          <div class="ms-tab">P</div>
+        </div>
+        <div class="ms-cats">
+          <div class="ms-cat">🍔<span>COMIDA</span></div>
+          <div class="ms-cat">🚗<span>TRANSPORTE</span></div>
+          <div class="ms-cat">🛒<span>SUPER</span></div>
+          <div class="ms-cat">🎬<span>OCIO</span></div>
+          <div class="ms-cat">💊<span>SALUD</span></div>
+          <div class="ms-cat">🌐<span>INTERNET</span></div>
+        </div>
+        <div class="ms-register-btn">REGISTRAR ▶</div>
+      </div>
+    </div>
+    <div class="phone-frame side">
+      <div class="mockup-screen">
+        <div class="ms-header">
+          <div class="ms-title-red">FLOWBIT</div>
+          <div class="ms-subtitle">TRACKER — 2026</div>
+        </div>
+        <div class="ms-balance-block">
+          <div class="ms-balance-label">MI DINERO</div>
+          <div class="ms-balance-amount" style="font-size:18px;">S/ 2,840</div>
+        </div>
+        <div class="ms-accounts">
+          <div class="ms-account-row">
+            <span>🏦 Cuenta principal</span><span class="ms-acc-amt">S/ 2,400</span>
+          </div>
+          <div class="ms-acc-bar"><div class="ms-acc-fill" style="width:84%;background:#2d7a4f;"></div></div>
+          <div class="ms-account-row">
+            <span>💵 Efectivo</span><span class="ms-acc-amt">S/ 120</span>
+          </div>
+          <div class="ms-acc-bar"><div class="ms-acc-fill" style="width:20%;background:#e87a20;"></div></div>
+          <div class="ms-account-row" style="margin-top:8px;">
+            <span>💳 Tarjeta</span><span class="ms-acc-amt" style="color:#d42b1e;">S/ 450 / 2,000</span>
+          </div>
+          <div class="ms-acc-bar"><div class="ms-acc-fill" style="width:22%;background:#d42b1e;"></div></div>
+          <div style="font-size:8px;color:#8a8478;margin-top:2px;">22% USADO · S/ 1,550 DISPONIBLE</div>
+        </div>
+        <div class="ms-upcoming">
+          <div style="font-size:9px;color:#e87a20;font-weight:600;">⏰ PRÓXIMO PAGO</div>
+          <div style="font-size:10px;font-weight:700;margin-top:2px;">ALQUILER — DÍA 1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY STATEMENT -->
+<section class="privacy-statement">
+  <div class="label">La diferencia que importa</div>
+  <h2 class="bebas">TUS DATOS.<br><span>TU GOOGLE SHEET.</span><br>NADIE MÁS.</h2>
+  <p>La mayoría de apps de finanzas guardan tu historial en sus propios servidores. Flowbit no. Cada transacción que registras vive únicamente en tu cuenta de Google Drive.</p>
+  <div class="privacy-pills">
+    <div class="pill">✓ Cero servidores propios</div>
+    <div class="pill">✓ Solo tú accedes a tus datos</div>
+    <div class="pill">✓ Exporta cuando quieras</div>
+    <div class="pill">✓ Sin suscripción para empezar</div>
+  </div>
+  <!-- Nota: política de privacidad pendiente en /privacy -->
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<div class="section">
+  <div class="section-label fade-up">Por qué Flowbit</div>
+  <h2 class="section-title fade-up">FINANZAS SIMPLES,<br><span>CONTROL REAL</span></h2>
+  <div class="props-grid">
+    <div class="prop-card fade-up">
+      <div class="prop-icon red">📁</div>
+      <h3>Tu Google Sheet, tu archivo</h3>
+      <p>Al iniciar sesión, Flowbit crea automáticamente una hoja en tu Google Drive. Todo queda ahí, organizado, tuyo para siempre.</p>
+    </div>
+    <div class="prop-card fade-up delay-1">
+      <div class="prop-icon orange">📱</div>
+      <h3>PWA instalable</h3>
+      <p>Funciona como app nativa en Android e iOS. Instálala desde el navegador sin necesidad de tiendas. Próximamente en Google Play y App Store.</p>
+    </div>
+    <div class="prop-card fade-up delay-2">
+      <div class="prop-icon green">🔄</div>
+      <h3>Sync bidireccional</h3>
+      <p>Edita tu hoja de cálculo directamente y Flowbit sincroniza los cambios. Tu data siempre actualizada en todos tus dispositivos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-inner">
+    <div class="section-label fade-up">Qué puedes registrar</div>
+    <h2 class="section-title fade-up">TODO LO QUE<br><span style="color:var(--orange)">MUEVE TU PLATA</span></h2>
+    <div class="features-grid">
+      <div class="feature-item fade-up">🛒<span>GASTOS</span></div>
+      <div class="feature-item fade-up delay-1">💵<span>INGRESOS</span></div>
+      <div class="feature-item fade-up delay-2">📈<span>INVERSIONES</span></div>
+      <div class="feature-item fade-up">💳<span>PAGO TARJETAS</span></div>
+      <div class="feature-item fade-up delay-1">💱<span>CAMBIO DE DIVISA</span></div>
+      <div class="feature-item fade-up delay-2">🔁<span>TRANSFERENCIAS</span></div>
+      <div class="feature-item fade-up">📅<span>PAGOS FIJOS</span></div>
+      <div class="feature-item fade-up delay-1">🎯<span>METAS DE AHORRO</span></div>
+      <div class="feature-item fade-up delay-2">🍩<span>DISTRIBUCIÓN</span></div>
+      <div class="feature-item fade-up">📊<span>TOP GASTOS</span></div>
+      <div class="feature-item fade-up delay-1">🏦<span>CUENTAS MÚLTIPLES</span></div>
+      <div class="feature-item fade-up delay-2">📄<span>REPORTES</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENSHOTS SHOWCASE -->
+<div class="showcase-section">
+  <div class="section-label fade-up">La app en acción</div>
+  <h2 class="section-title fade-up">VE EXACTAMENTE<br><span>A DÓNDE VA TU DINERO</span></h2>
+
+  <div class="screenshot-pair fade-up">
+    <div class="screenshot-text">
+      <div class="screenshot-tag">📊 Panel principal</div>
+      <h3>Tu balance,<br><span>de un vistazo</span></h3>
+      <p>Ve tus cuentas de débito, crédito e inversiones en una sola pantalla. Cuánto debes, cuánto tienes disponible y cuándo vence tu próximo pago.</p>
+    </div>
+    <div class="mockup-card fade-up delay-1">
+      <div class="mc-label">💰 MI DINERO DISPONIBLE</div>
+      <div class="mc-big-num">S/ 2,840.00</div>
+      <div class="mc-sub">TOTAL DISPONIBLE</div>
+      <div class="mc-divider"></div>
+      <div class="mc-row"><span>🏦 Cuenta principal</span><span class="mc-val green">S/ 2,400</span></div>
+      <div class="mc-bar"><div class="mc-fill" style="width:84%;background:#2d7a4f;"></div></div>
+      <div class="mc-row"><span>💵 Efectivo</span><span class="mc-val">S/ 120</span></div>
+      <div class="mc-bar"><div class="mc-fill" style="width:12%;background:#e87a20;"></div></div>
+      <div class="mc-divider"></div>
+      <div class="mc-label" style="margin-top:4px;">💳 LÍMITE DE CRÉDITO</div>
+      <div class="mc-row"><span>Tarjeta crédito</span><span class="mc-val red">22% USADO</span></div>
+      <div class="mc-bar"><div class="mc-fill" style="width:22%;background:#d42b1e;"></div></div>
+      <div style="font-size:11px;color:#2d7a4f;text-align:right;margin-top:3px;">S/ 1,550 DISPONIBLE</div>
+    </div>
+  </div>
+
+  <div class="screenshot-pair reverse fade-up">
+    <div class="screenshot-text">
+      <div class="screenshot-tag">🍩 Análisis mensual</div>
+      <h3>Tus gastos<br><span>visualizados</span></h3>
+      <p>Top gastos del mes, distribución por categoría y comparativo de gastos vs ingresos. Entiende tu dinero de verdad.</p>
+    </div>
+    <div class="mockup-card fade-up delay-1">
+      <div class="mc-label">📊 TOP GASTOS DEL MES</div>
+      <div class="mc-divider"></div>
+      <div class="mc-top-row"><span>🍔 Comida</span><span class="mc-val">S/ 520 · <b>28%</b></span></div>
+      <div class="mc-bar"><div class="mc-fill" style="width:85%;background:#e87a20;"></div></div>
+      <div class="mc-top-row"><span>🚗 Transporte</span><span class="mc-val">S/ 330 · <b>18%</b></span></div>
+      <div class="mc-bar"><div class="mc-fill" style="width:55%;background:#2d7a4f;"></div></div>
+      <div class="mc-top-row"><span>🛒 Supermercado</span><span class="mc-val">S/ 280 · <b>15%</b></span></div>
+      <div class="mc-bar"><div class="mc-fill" style="width:45%;background:#1a1812;"></div></div>
+      <div class="mc-top-row"><span>💊 Salud</span><span class="mc-val">S/ 165 · <b>9%</b></span></div>
+      <div class="mc-bar"><div class="mc-fill" style="width:28%;background:#d42b1e;"></div></div>
+      <div class="mc-top-row"><span>🎬 Entretenimiento</span><span class="mc-val">S/ 140 · <b>8%</b></span></div>
+      <div class="mc-bar"><div class="mc-fill" style="width:22%;background:#8a8478;"></div></div>
+      <div class="mc-divider"></div>
+      <div style="text-align:center;font-size:11px;color:#8a8478;">TOTAL MES: <strong style="color:#1a1812;">S/ 1,840</strong></div>
+    </div>
+  </div>
+
+  <div class="screenshot-pair fade-up">
+    <div class="screenshot-text">
+      <div class="screenshot-tag">📅 Pagos fijos</div>
+      <h3>Nunca más<br><span>un pago olvidado</span></h3>
+      <p>Flowbit detecta tus pagos recurrentes — alquiler, servicios, suscripciones — y te avisa antes de que venzan. Con un toque los registras.</p>
+    </div>
+    <div class="mockup-card fade-up delay-1">
+      <div class="mc-label">📅 PAGOS FIJOS DEL MES</div>
+      <div class="mc-divider"></div>
+      <div class="mc-fixed-row">
+        <span class="mc-icon">🏠</span>
+        <div class="mc-fixed-info"><div class="mc-fixed-name">ALQUILER <span class="mc-badge">MENSUAL</span></div><div class="mc-fixed-date">⏰ VENCE EN 3 DÍAS — DÍA 1</div></div>
+        <span class="mc-val red">S/ 800</span>
+      </div>
+      <div class="mc-fixed-row">
+        <span class="mc-icon">💧</span>
+        <div class="mc-fixed-info"><div class="mc-fixed-name">AGUA Y LUZ <span class="mc-badge">MENSUAL</span></div><div class="mc-fixed-date">📅 DÍA 10 DE CADA MES</div></div>
+        <span class="mc-val">S/ 95</span>
+      </div>
+      <div class="mc-fixed-row">
+        <span class="mc-icon">📱</span>
+        <div class="mc-fixed-info"><div class="mc-fixed-name">CELULAR <span class="mc-badge">MENSUAL</span></div><div class="mc-fixed-date">📅 DÍA 15 DE CADA MES</div></div>
+        <span class="mc-val">S/ 45</span>
+      </div>
+      <div class="mc-fixed-row">
+        <span class="mc-icon">🎵</span>
+        <div class="mc-fixed-info"><div class="mc-fixed-name">SPOTIFY <span class="mc-badge">MENSUAL</span></div><div class="mc-fixed-date">📅 DÍA 20 DE CADA MES</div></div>
+        <span class="mc-val">S/ 22</span>
+      </div>
+      <div class="mc-fixed-row">
+        <span class="mc-icon">🌐</span>
+        <div class="mc-fixed-info"><div class="mc-fixed-name">INTERNET <span class="mc-badge">MENSUAL</span></div><div class="mc-fixed-date">📅 DÍA 25 DE CADA MES</div></div>
+        <span class="mc-val">S/ 60</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="como-funciona">
+  <div class="how-inner">
+    <div class="section-label fade-up">Simple desde el primer segundo</div>
+    <h2 class="section-title bebas fade-up">TRES PASOS<br><span style="color:var(--orange)">Y LISTO</span></h2>
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">01</div>
+        <h4>Inicia sesión con Google</h4>
+        <p>Sin registros, sin contraseñas. Solo tu cuenta de Google, que ya tienes.</p>
+      </div>
+      <div class="step fade-up delay-1">
+        <div class="step-num">02</div>
+        <h4>Flowbit crea tu hoja</h4>
+        <p>Automáticamente aparece un Google Sheet en tu Drive, listo y organizado.</p>
+      </div>
+      <div class="step fade-up delay-2">
+        <div class="step-num">03</div>
+        <h4>Registra y visualiza</h4>
+        <p>Agrega gastos, ingresos e inversiones. Los gráficos se actualizan solos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div class="section-label fade-up">Sin excusas para empezar</div>
+  <h2 class="fade-up">EMPIEZA HOY,<br><span>ES GRATIS</span></h2>
+  <p class="fade-up delay-1">Sin tarjeta de crédito. Sin datos en servidores ajenos. Solo tú y tu plata.</p>
+  <div class="fade-up delay-2">
+    <button class="btn-primary" style="font-size:22px; padding:18px 48px; border:none; cursor:pointer;" data-tally-open="Np9XR0" data-tally-layout="modal" data-tally-width="350" data-tally-emoji-text="👋" data-tally-emoji-animation="wave" data-tally-form-events-forwarding="1">
+      🔓
+      QUIERO ACCESO
+    </button>
+  </div>
+  <div class="store-badges fade-up delay-3">
+    <div class="store-badge">🤖 Próximamente en Google Play</div>
+    <div class="store-badge">🍎 Próximamente en App Store</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FLOWBIT</div>
+  <div class="footer-links">
+    <a href="https://app.flowbitapp.com">Abrir app</a>
+    <a href="https://flowbitapp.com/privacy">Política de privacidad</a>
+    <a href="mailto:claud.monjaras@gmail.com">Contacto</a>
+  </div>
+  <div class="footer-copy">© Flowbit 2026 — Personal Finance Tracker</div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Trigger hero immediately
+  document.querySelectorAll('.hero .fade-up').forEach(el => {
+    setTimeout(() => el.classList.add('visible'), 100);
+  });
+</script>
+</body>
+</html>
