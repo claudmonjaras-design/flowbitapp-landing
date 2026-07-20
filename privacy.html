@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Política de Privacidad — Flowbit</title>
+  <meta name="description" content="Política de privacidad de Flowbit — Personal Finance Tracker">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f2ede4;
+      --ink: #1a1812;
+      --red: #d42b1e;
+      --orange: #e87a20;
+      --green: #2d7a4f;
+      --muted: #8a8478;
+      --border: #d8d2c8;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--cream);
+      border-bottom: 1.5px solid var(--border);
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--red);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--ink);
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-top: -4px;
+    }
+
+    .nav-back {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-back:hover { color: var(--ink); }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 96px 24px 64px;
+    }
+
+    .header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .header-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 10vw, 72px);
+      line-height: 0.95;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .header-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .highlight-box {
+      background: white;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 48px;
+    }
+
+    .highlight-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--green);
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+
+    .highlight-box p {
+      font-size: 15px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .highlight-box ul {
+      margin-top: 12px;
+      padding-left: 20px;
+    }
+
+    .highlight-box ul li {
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      padding-top: 8px;
+    }
+
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      margin-top: 20px;
+    }
+
+    p {
+      font-size: 15px;
+      color: #3a3630;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    ul li {
+      font-size: 15px;
+      color: #3a3630;
+      margin-bottom: 6px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1.5px solid var(--border);
+      margin: 40px 0;
+    }
+
+    .contact-box {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 48px;
+    }
+
+    .contact-box h2 {
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: rgba(242,237,228,0.8);
+      margin-bottom: 8px;
+    }
+
+    .contact-box a {
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1.5px solid var(--border);
+      margin-top: 64px;
+    }
+
+    footer .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">
+    FLOWBIT
+    <span>PERSONAL FINANCE</span>
+  </a>
+  <a href="/" class="nav-back">← Volver al inicio</a>
+</nav>
+
+<div class="container">
+
+  <div class="header">
+    <div class="header-label">Legal</div>
+    <h1>POLÍTICA DE<br>PRIVACIDAD</h1>
+    <p class="header-meta">
+      Última actualización: julio de 2026 &nbsp;·&nbsp; 
+      Versión 1.0 &nbsp;·&nbsp;
+      Aplicable a: flowbitapp.com y app.flowbitapp.com
+    </p>
+  </div>
+
+  <!-- RESUMEN RÁPIDO -->
+  <div class="highlight-box">
+    <h2>✅ Lo más importante, en términos simples</h2>
+    <p>Flowbit está diseñado desde cero para proteger tu privacidad financiera:</p>
+    <ul>
+      <li><strong>Tus datos financieros viven en tu Google Drive</strong>, no en nuestros servidores.</li>
+      <li><strong>Nunca vendemos ni compartimos</strong> tu información con terceros.</li>
+      <li><strong>Solo usamos tu correo Gmail</strong> para identificarte y darte acceso a la app.</li>
+      <li><strong>Puedes exportar o eliminar tus datos</strong> en cualquier momento desde tu Google Drive.</li>
+      <li>La app es para <strong>mayores de 18 años</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- 1. QUIÉN SOMOS -->
+  <section>
+    <h2>1. Quién somos</h2>
+    <p>
+      Flowbit es una aplicación web progresiva (PWA) de finanzas personales desarrollada y operada desde Perú. Nos puedes contactar en <strong>team@flowbitapp.com</strong>.
+    </p>
+    <p>
+      Esta política de privacidad aplica a todos los usuarios de la aplicación en <strong>app.flowbitapp.com</strong> y del sitio web en <strong>flowbitapp.com</strong>, independientemente del país desde el que accedan.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 2. EDAD MÍNIMA -->
+  <section>
+    <h2>2. Edad mínima requerida</h2>
+    <p>
+      Flowbit está dirigida exclusivamente a personas mayores de <strong>18 años</strong>. Al usar la aplicación, confirmas que tienes 18 años o más. Si eres menor de edad, no debes usar esta aplicación.
+    </p>
+    <p>
+      Si detectamos que un usuario es menor de edad, procederemos a revocar su acceso de inmediato.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 3. QUÉ DATOS RECOPILAMOS -->
+  <section>
+    <h2>3. Qué datos recopilamos</h2>
+
+    <h3>3.1 Datos de autenticación (Google OAuth)</h3>
+    <p>Cuando inicias sesión con tu cuenta de Google, recibimos:</p>
+    <ul>
+      <li>Tu nombre de Google</li>
+      <li>Tu dirección de correo electrónico Gmail</li>
+      <li>Tu foto de perfil de Google</li>
+      <li>Un token de acceso temporal para interactuar con Google Sheets API</li>
+    </ul>
+    <p>
+      Estos datos se usan únicamente para identificarte y darte acceso a la aplicación. <strong>No almacenamos contraseñas</strong> — la autenticación la maneja completamente Google.
+    </p>
+
+    <h3>3.2 Datos financieros</h3>
+    <p>
+      Todos los datos financieros que registras en Flowbit (gastos, ingresos, inversiones, cuentas, categorías, presupuestos) se almacenan <strong>exclusivamente en una hoja de cálculo de Google Sheets dentro de tu propio Google Drive</strong>. Flowbit no tiene servidores propios donde se guarden tus datos financieros.
+    </p>
+    <p>
+      Al ser datos en tu propio Drive, tienes control total: puedes verlos, editarlos, exportarlos y eliminarlos en cualquier momento directamente desde Google Drive.
+    </p>
+
+    <h3>3.3 Datos de uso y analítica</h3>
+    <p>
+      Utilizamos <strong>Google Analytics 4</strong> para recopilar datos anónimos de uso de la aplicación, como pantallas visitadas, funciones utilizadas y datos técnicos del dispositivo (tipo de navegador, sistema operativo). Estos datos no incluyen información financiera ni datos personales identificables.
+    </p>
+    <p>
+      El propósito es entender cómo se usa la app para mejorarla. Puedes desactivar Google Analytics usando extensiones de bloqueo de rastreo en tu navegador.
+    </p>
+
+    <h3>3.4 Solicitudes de acceso (fase beta)</h3>
+    <p>
+      Durante la fase beta, si completas el formulario de solicitud de acceso en nuestro sitio web, recopilamos tu nombre y correo electrónico. Esta información se usa únicamente para gestionar el acceso a la aplicación y no se comparte con terceros.
+    </p>
+
+    <h3>3.5 Datos técnicos locales</h3>
+    <p>
+      La aplicación usa el almacenamiento local de tu navegador (localStorage) para guardar configuraciones y una caché temporal de tus datos para mejorar la velocidad. Estos datos se eliminan automáticamente al cerrar sesión.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 4. CÓMO USAMOS TUS DATOS -->
+  <section>
+    <h2>4. Cómo usamos tus datos</h2>
+    <p>Usamos la información recopilada para:</p>
+    <ul>
+      <li>Autenticarte e identificarte dentro de la aplicación</li>
+      <li>Sincronizar tus datos financieros con tu Google Sheet personal</li>
+      <li>Controlar el acceso durante la fase beta privada</li>
+      <li>Mejorar la aplicación mediante análisis de uso anónimo</li>
+      <li>Responderte si nos contactas por correo</li>
+    </ul>
+    <p>
+      <strong>No usamos tus datos para publicidad, no los vendemos y no los compartimos con terceros</strong> salvo los servicios técnicos mencionados en esta política (Google OAuth, Google Sheets API, Google Analytics).
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 5. TERCEROS -->
+  <section>
+    <h2>5. Servicios de terceros</h2>
+    <p>Flowbit utiliza los siguientes servicios de terceros:</p>
+
+    <h3>Google (OAuth, Sheets API, Analytics)</h3>
+    <p>
+      Usamos los servicios de Google para autenticación, almacenamiento de datos y analítica. Al usar Flowbit, también estás sujeto a la <a href="https://policies.google.com/privacy" target="_blank" style="color:var(--red);">Política de Privacidad de Google</a>.
+    </p>
+
+    <h3>Vercel</h3>
+    <p>
+      Nuestra aplicación está alojada en Vercel. Vercel puede recopilar datos técnicos de acceso (IP, navegador) como parte normal del alojamiento web. Ver <a href="https://vercel.com/legal/privacy-policy" target="_blank" style="color:var(--red);">política de privacidad de Vercel</a>.
+    </p>
+
+    <h3>Tally (formularios)</h3>
+    <p>
+      Usamos Tally para el formulario de solicitud de acceso beta. Los datos enviados a través de este formulario están sujetos a la <a href="https://tally.so/privacy-policy" target="_blank" style="color:var(--red);">política de privacidad de Tally</a>.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 6. TUS DERECHOS -->
+  <section>
+    <h2>6. Tus derechos</h2>
+    <p>Como usuario de Flowbit, tienes derecho a:</p>
+    <ul>
+      <li><strong>Acceder</strong> a todos tus datos — están en tu Google Drive, accesibles en todo momento</li>
+      <li><strong>Exportar</strong> tus datos — descarga tu Google Sheet como Excel, CSV o PDF desde Google Drive</li>
+      <li><strong>Eliminar</strong> tus datos — borra el Google Sheet de tu Drive y cierra sesión en Flowbit</li>
+      <li><strong>Revocar acceso</strong> a Google — desde tu cuenta Google en myaccount.google.com → Seguridad → Apps con acceso</li>
+      <li><strong>Contactarnos</strong> para cualquier consulta sobre privacidad en team@flowbitapp.com</li>
+    </ul>
+    <p>
+      Estos derechos aplican conforme a la <strong>Ley N° 29733 de Protección de Datos Personales del Perú</strong> y son extensivos a usuarios de otras jurisdicciones.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 7. SEGURIDAD -->
+  <section>
+    <h2>7. Seguridad</h2>
+    <p>
+      La seguridad de tus datos financieros depende principalmente de la seguridad de tu cuenta de Google, ya que ahí es donde viven. Te recomendamos activar la verificación en dos pasos en tu cuenta Google.
+    </p>
+    <p>
+      Flowbit utiliza HTTPS en todas las comunicaciones. Los tokens de acceso de Google son temporales y se manejan en memoria, no se almacenan permanentemente.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 8. COOKIES -->
+  <section>
+    <h2>8. Cookies y almacenamiento local</h2>
+    <p>
+      Flowbit usa <strong>localStorage</strong> del navegador (no cookies tradicionales) para guardar configuraciones de sesión y caché local. No usamos cookies de rastreo publicitario.
+    </p>
+    <p>
+      Google Analytics puede usar cookies propias de Google para medir el uso de la aplicación de forma anónima.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 9. CAMBIOS -->
+  <section>
+    <h2>9. Cambios a esta política</h2>
+    <p>
+      Podemos actualizar esta política de privacidad ocasionalmente. Cuando hagamos cambios importantes, lo notificaremos dentro de la aplicación. La fecha de "última actualización" al inicio de este documento refleja la versión más reciente.
+    </p>
+    <p>
+      El uso continuado de Flowbit después de un cambio constituye tu aceptación de la nueva política.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 10. LEY APLICABLE -->
+  <section>
+    <h2>10. Ley aplicable</h2>
+    <p>
+      Esta política se rige por las leyes de la República del Perú, en particular la <strong>Ley N° 29733 — Ley de Protección de Datos Personales</strong> y su reglamento aprobado por D.S. N° 003-2013-JUS. Para usuarios fuera de Perú, también reconocemos los estándares internacionales de protección de datos aplicables en sus jurisdicciones.
+    </p>
+  </section>
+
+  <!-- CONTACTO -->
+  <div class="contact-box">
+    <h2>¿PREGUNTAS SOBRE PRIVACIDAD?</h2>
+    <p>Si tienes alguna duda, solicitud o reclamo relacionado con el manejo de tus datos personales, contáctanos:</p>
+    <p>📧 <a href="mailto:team@flowbitapp.com">team@flowbitapp.com</a></p>
+    <p style="margin-top:12px; font-size:13px;">Responderemos en un plazo máximo de 15 días hábiles.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">FLOWBIT</div>
+  <p>
+    <a href="/">Inicio</a> &nbsp;·&nbsp;
+    <a href="https://app.flowbitapp.com">Abrir app</a> &nbsp;·&nbsp;
+    <a href="mailto:team@flowbitapp.com">Contacto</a>
+  </p>
+  <p style="margin-top:8px;">© Flowbit 2026 — Personal Finance Tracker · Perú</p>
+</footer>
+
+</body>
+</html>
