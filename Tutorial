@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Flowbit: Configura tu cuenta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #f2ede4;
+    --ink: #1a1812;
+    --red: #d42b1e;
+    --orange: #e87a20;
+    --green: #2d7a4f;
+    --muted: #8a8478;
+    --border: #d8d2c8;
+    --white: #ffffff;
+    --radius: 10px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter", sans-serif; background: var(--cream); color: var(--ink); }
+  .bebas { font-family: "Bebas Neue", sans-serif; letter-spacing: 0.02em; }
+
+  header {
+    background: var(--ink); color: var(--cream);
+    padding: 18px 20px; display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .back-btn {
+    background: none; border: 1.5px solid var(--cream); color: var(--cream);
+    width: 34px; height: 34px; border-radius: 50%; font-size: 18px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .back-btn:disabled { opacity: 0.25; cursor: default; }
+  header .logo { font-family: "Bebas Neue", sans-serif; font-size: 20px; color: var(--red); letter-spacing: 0.04em; }
+  header .page-title { font-family: "Bebas Neue", sans-serif; font-size: 18px; letter-spacing: 0.03em; }
+
+  main { max-width: 640px; margin: 0 auto; padding: 28px 20px 60px; }
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.25s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .hub-title { font-family: "Bebas Neue", sans-serif; font-size: 34px; margin-bottom: 6px; }
+  .hub-sub { color: var(--muted); font-size: 14.5px; margin-bottom: 28px; line-height: 1.5; }
+
+  .card-grid { display: grid; gap: 12px; }
+  .topic-card {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 16px; cursor: pointer; text-align: left; width: 100%;
+    transition: border-color 0.15s, transform 0.1s;
+  }
+  .topic-card:hover { border-color: var(--orange); transform: translateX(2px); }
+  .topic-icon { font-size: 26px; flex-shrink: 0; }
+  .topic-text { flex: 1; }
+  .topic-text .t-title { font-weight: 700; font-size: 15.5px; margin-bottom: 2px; }
+  .topic-text .t-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .topic-arrow { color: var(--muted); font-size: 18px; }
+
+  .skip-link {
+    display: block; text-align: center; margin-top: 24px;
+    color: var(--muted); font-size: 13px; text-decoration: underline;
+  }
+
+  .sub-title { font-family: "Bebas Neue", sans-serif; font-size: 28px; margin-bottom: 4px; }
+  .sub-intro { color: var(--muted); font-size: 14.5px; line-height: 1.5; margin-bottom: 24px; }
+
+  .step-block {
+    background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 18px; margin-bottom: 14px;
+  }
+  .step-block .step-tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--orange); text-transform: uppercase; margin-bottom: 6px;
+  }
+  .step-block h3 { font-size: 16.5px; margin-bottom: 6px; }
+  .step-block p { font-size: 14px; line-height: 1.55; color: #4a463e; }
+  .step-block p + p { margin-top: 8px; }
+
+  .callout {
+    background: #eef6ef; border: 1.5px solid var(--green); border-radius: var(--radius);
+    padding: 14px 16px; font-size: 13.5px; color: #1e5c39; line-height: 1.5; margin: 16px 0;
+  }
+  .callout.warn { background: #fdf1e9; border-color: var(--orange); color: #7a3d0a; }
+  .callout.crit { background: #fbeae8; border-color: var(--red); color: #8c1c12; }
+
+  .mini-flow { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 16px; }
+  .mini-flow span {
+    background: var(--cream); border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; font-size: 12.5px; font-weight: 600;
+  }
+  .mini-flow .sep { border: none; background: none; padding: 5px 2px; color: var(--muted); }
+
+  .example-box {
+    background: var(--cream); border-left: 3px solid var(--orange);
+    padding: 12px 14px; font-size: 13.5px; line-height: 1.5; margin-top: 10px; color: #4a463e;
+  }
+
+  .next-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 28px; padding-top: 18px; border-top: 1.5px solid var(--border);
+  }
+  .next-nav a, .next-nav button {
+    font-family: "Bebas Neue", sans-serif; font-size: 14px; letter-spacing: 0.04em;
+    background: var(--ink); color: var(--cream); border: none;
+    padding: 10px 18px; border-radius: var(--radius); cursor: pointer; text-decoration: none;
+  }
+  .next-nav .ghost { background: none; color: var(--ink); border: 1.5px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header>
+  <button class="back-btn" id="backBtn" onclick="goHub()" disabled>‹</button>
+  <span class="logo">FLOWBIT</span>
+  <span class="page-title" id="headerTitle"></span>
+</header>
+
+<main>
+
+  <!-- HUB -->
+  <section class="view active" id="view-hub">
+    <div class="hub-title">CONFIGURA FLOWBIT</div>
+    <p class="hub-sub">Elige qué quieres aprender a configurar. Cada guía toma 2 minutos.</p>
+    <div class="card-grid">
+      <button class="topic-card" onclick="goTo('cuentas')">
+        <span class="topic-icon">🏦</span>
+        <span class="topic-text">
+          <span class="t-title">Cuentas y métodos de pago</span>
+          <span class="t-desc">Registra tus cuentas reales y cómo pagas desde cada una</span>
+        </span>
+        <span class="topic-arrow">›</span>
+      </button>
+      <button class="topic-card" onclick="goTo('categorias')">
+        <span class="topic-icon">🏷️</span>
+        <span class="topic-text">
+          <span class="t-title">Categorías y presupuestos</span>
+          <span class="t-desc">Organiza en qué gastas y pon límites</span>
+        </span>
+        <span class="topic-arrow">›</span>
+      </button>
+      <button class="topic-card" onclick="goTo('ingresos')">
+        <span class="topic-icon">💵</span>
+        <span class="topic-text">
+          <span class="t-title">Ingresos</span>
+          <span class="t-desc">Tus fuentes de dinero: sueldo, freelance, etc.</span>
+        </span>
+        <span class="topic-arrow">›</span>
+      </button>
+      <button class="topic-card" onclick="goTo('seguridad')">
+        <span class="topic-icon">🔒</span>
+        <span class="topic-text">
+          <span class="t-title">Seguridad y privacidad</span>
+          <span class="t-desc">Protege tus montos si pierdes el celular</span>
+        </span>
+        <span class="topic-arrow">›</span>
+      </button>
+      <button class="topic-card" onclick="goTo('cambio')">
+        <span class="topic-icon">💱</span>
+        <span class="topic-text">
+          <span class="t-title">Cambio de moneda y transferencias</span>
+          <span class="t-desc">Mueve dinero entre cuentas o divisas</span>
+        </span>
+        <span class="topic-arrow">›</span>
+      </button>
+      <button class="topic-card" onclick="goTo('prestamos')">
+        <span class="topic-icon">🤝</span>
+        <span class="topic-text">
+          <span class="t-title">Préstamos</span>
+          <span class="t-desc">Cuando prestas o te prestan dinero</span>
+        </span>
+        <span class="topic-arrow">›</span>
+      </button>
+    </div>
+    <a href="#" class="skip-link">Saltar tutorial, ya sé cómo funciona</a>
+  </section>
+
+  <!-- 1. CUENTAS Y MÉTODOS DE PAGO -->
+  <section class="view" id="view-cuentas">
+    <div class="sub-title">CUENTAS Y MÉTODOS DE PAGO</div>
+    <p class="sub-intro">Esta es la parte que más confunde al empezar. Léela con calma una sola vez y no se te va a olvidar.</p>
+
+    <div class="step-block">
+      <span class="step-tag">Paso 1</span>
+      <h3>Tus cuentas</h3>
+      <p>Aquí registras <strong>el dinero real que tienes</strong>: tu cuenta de débito, tu tarjeta de crédito, y si manejas efectivo, también creas una cuenta llamada "Efectivo". Coloca los montos reales que quieras trackear.</p>
+      <p>Piensa en esto como tus "cajas de dinero": de acá sale y entra todo.</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Paso 2</span>
+      <h3>Tus métodos de pago</h3>
+      <p><strong>Un método de pago es la forma en la que gastas ese dinero.</strong> Una misma cuenta puede tener varias formas de gastarse: tarjeta física, billetera digital, transferencias móviles. Son formas distintas de pagar, pero el dinero sale del mismo lugar.</p>
+      <p><strong>Por eso Flowbit separa cuenta de método de pago:</strong> para que sepas no solo cuánto gastaste, sino cómo lo gastaste.</p>
+      <div class="example-box">
+        <strong>Ejemplo:</strong> tienes una cuenta de débito en el Banco A, y usas tanto la tarjeta física como una billetera digital desde esa misma cuenta. Creas dos métodos de pago — "Débito Banco A" y "Billetera digital" — y vinculas ambos a la misma cuenta.
+      </div>
+      <svg viewBox="0 0 480 300" style="width:100%;max-width:420px;display:block;margin:14px auto 0;border:1.5px solid #d8d2c8;border-radius:10px;background:#f2ede4;">
+        <text x="16" y="28" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1a1812">MÉTODOS DE PAGO</text>
+        <line x1="16" y1="38" x2="464" y2="38" stroke="#d8d2c8" stroke-width="1"/>
+
+        <rect x="16" y="48" width="448" height="46" rx="8" fill="#eef6ef" stroke="#2d7a4f" stroke-width="1.2"/>
+        <text x="28" y="66" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1e5c39">💡 VINCULA CADA MÉTODO A UNA CUENTA.</text>
+        <text x="28" y="80" font-family="Inter, sans-serif" font-size="9.5" fill="#1e5c39">ASÍ FLOWBIT DESCUENTA DEL SALDO CORRECTO.</text>
+
+        <rect x="16" y="104" width="448" height="82" rx="8" fill="#ffffff" stroke="#d8d2c8" stroke-width="1.2"/>
+        <text x="28" y="124" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1a1812">💳 Tarjeta física</text>
+        <text x="28" y="146" font-family="Inter, sans-serif" font-size="9.5" fill="#8a8478">SALE DE:</text>
+        <rect x="80" y="134" width="150" height="24" rx="5" fill="#f2ede4" stroke="#2d7a4f" stroke-width="1"/>
+        <text x="90" y="150" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1a1812">🏦 Banco A (S/)</text>
+        <rect x="28" y="164" width="424" height="16" rx="4" fill="#eef6ef"/>
+        <text x="36" y="176" font-family="Inter, sans-serif" font-size="8.5" fill="#1e5c39">Al pagar con tarjeta, se descuenta de Banco A</text>
+
+        <rect x="16" y="196" width="448" height="82" rx="8" fill="#ffffff" stroke="#d8d2c8" stroke-width="1.2"/>
+        <text x="28" y="216" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1a1812">📱 Billetera digital</text>
+        <text x="28" y="238" font-family="Inter, sans-serif" font-size="9.5" fill="#8a8478">SALE DE:</text>
+        <rect x="80" y="226" width="150" height="24" rx="5" fill="#f2ede4" stroke="#2d7a4f" stroke-width="1"/>
+        <text x="90" y="242" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1a1812">🏦 Banco A (S/)</text>
+        <rect x="28" y="256" width="424" height="16" rx="4" fill="#eef6ef"/>
+        <text x="36" y="268" font-family="Inter, sans-serif" font-size="8.5" fill="#1e5c39">Al pagar con billetera, se descuenta de Banco A</text>
+      </svg>
+      <p style="font-size:12px;color:#8a8478;margin-top:8px;">Así se ve dentro de la app: dos métodos distintos, misma cuenta de origen.</p>
+      <div class="callout">
+        Con efectivo y tarjeta de crédito es igual, aunque parezca repetido: creas la cuenta "Efectivo" y el método de pago "Efectivo", y los vinculas entre sí. Se ve como el mismo nombre dos veces, pero es lo que le permite a Flowbit medir <em>cómo</em> gastas, no solo cuánto.
+      </div>
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Así se registra un gasto</span>
+      <div class="mini-flow">
+        <span>Moneda</span><span class="sep">→</span>
+        <span>Monto</span><span class="sep">→</span>
+        <span>Categoría</span><span class="sep">→</span>
+        <span>Método de pago</span><span class="sep">→</span>
+        <span>Registrar</span>
+      </div>
+      <p>Al elegir el método de pago, Flowbit ya sabe de qué cuenta descontarlo. ¿No ves tu categoría? Puedes crearla al vuelo desde el mismo formulario.</p>
+    </div>
+
+    <div class="next-nav">
+      <button class="ghost" onclick="goHub()">‹ Volver al menú</button>
+      <button onclick="goTo('categorias')">Siguiente: Categorías ›</button>
+    </div>
+  </section>
+
+  <!-- 2. CATEGORÍAS Y PRESUPUESTOS -->
+  <section class="view" id="view-categorias">
+    <div class="sub-title">CATEGORÍAS Y PRESUPUESTOS</div>
+    <p class="sub-intro">Las categorías tienen dos trabajos distintos: unas controlan tus pagos con fecha fija, otras controlan cuánto gastas libremente.</p>
+
+    <div class="step-block">
+      <span class="step-tag">Tipo 1</span>
+      <h3>Fijos mensuales</h3>
+      <p>Un monto que se repite igual cada mes, como el alquiler o una suscripción. Lo configuras una vez con su fecha de cobro y Flowbit te avisa antes de que venza.</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Tipo 2</span>
+      <h3>Variables con recibo mensual</h3>
+      <p>El monto cambia cada mes aunque el pago sea recurrente, como el agua o la luz. Cada mes ingresas lo que te cobraron ese recibo, y configuras la fecha para el recordatorio.</p>
+      <svg viewBox="0 0 480 260" style="width:100%;max-width:420px;display:block;margin:14px auto 0;border:1.5px solid #d8d2c8;border-radius:10px;background:#f2ede4;">
+        <text x="16" y="26" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#1a1812">AÑADIR GASTO FIJO</text>
+        <rect x="16" y="38" width="145" height="26" rx="5" fill="#f2ede4" stroke="#8a8478" stroke-width="1"/>
+        <text x="88" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#8a8478">VARIABLE</text>
+        <rect x="165" y="38" width="145" height="26" rx="5" fill="#1a1812"/>
+        <text x="237" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#ffffff">MENSUAL</text>
+        <rect x="314" y="38" width="90" height="26" rx="5" fill="#f2ede4" stroke="#8a8478" stroke-width="1"/>
+        <text x="359" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#8a8478">ANUAL</text>
+        <rect x="410" y="38" width="54" height="26" rx="5" fill="#e87a20"/>
+        <text x="437" y="55" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#ffffff">🔔</text>
+
+        <text x="16" y="86" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#8a8478">NOMBRE</text>
+        <rect x="16" y="92" width="448" height="26" rx="5" fill="#ffffff" stroke="#d8d2c8" stroke-width="1"/>
+        <text x="26" y="109" font-family="Inter, sans-serif" font-size="10" fill="#8a8478">Ej: Agua, luz, internet...</text>
+
+        <text x="16" y="136" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#8a8478">MONTO DE ESTE RECIBO</text>
+        <rect x="16" y="142" width="448" height="26" rx="5" fill="#ffffff" stroke="#d8d2c8" stroke-width="1"/>
+        <text x="26" y="159" font-family="Inter, sans-serif" font-size="10" fill="#8a8478">S/ 0.00</text>
+
+        <text x="16" y="186" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#8a8478">DÍA DE COBRO DEL MES</text>
+        <rect x="16" y="192" width="448" height="26" rx="5" fill="#ffffff" stroke="#d8d2c8" stroke-width="1"/>
+        <text x="26" y="209" font-family="Inter, sans-serif" font-size="10" fill="#8a8478">Ej: 15</text>
+
+        <rect x="16" y="228" width="448" height="20" rx="5" fill="#eef6ef" stroke="#2d7a4f" stroke-width="1"/>
+        <text x="24" y="242" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#1e5c39">¿El monto varía cada mes? → Sí, actívalo</text>
+      </svg>
+      <p style="font-size:12px;color:#8a8478;margin-top:8px;">Marca "el monto varía" para recibos como agua o luz. Deja apagado para montos fijos.</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Tipo 3</span>
+      <h3>Categorías de gasto libre</h3>
+      <p>Las que usas para ver cuánto gastas en algo, no para pagar una cuenta fija: comida, salidas, transporte. Aquí puedes poner un presupuesto mensual o semanal, y Flowbit te avisa si te estás por pasar.</p>
+      <div class="example-box">Cada categoría lleva su propio ícono y color — la haces tuya desde la configuración.</div>
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Alertas de presupuesto</span>
+      <p>Eliges en qué porcentaje del límite quieres que te avisen (60%, 70%, 80%...), si se compara contra tu presupuesto mensual o semanal, y si el aviso llega solo la primera vez que te pasas o cada vez que registras un gasto estando ya pasado.</p>
+      <svg viewBox="0 0 480 220" style="width:100%;max-width:420px;display:block;margin:14px auto 0;border:1.5px solid #d8d2c8;border-radius:10px;background:#f2ede4;">
+        <text x="16" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1a1812">NOTIFICARME CUANDO LLEGUE AL:</text>
+        <g font-family="Inter, sans-serif" font-size="10" font-weight="700">
+          <rect x="16" y="36" width="76" height="28" rx="5" fill="#ffffff" stroke="#d8d2c8"/><text x="54" y="55" text-anchor="middle" fill="#1a1812">60%</text>
+          <rect x="98" y="36" width="76" height="28" rx="5" fill="#ffffff" stroke="#d8d2c8"/><text x="136" y="55" text-anchor="middle" fill="#1a1812">70%</text>
+          <rect x="180" y="36" width="76" height="28" rx="5" fill="#1a1812"/><text x="218" y="55" text-anchor="middle" fill="#ffffff">80%</text>
+          <rect x="262" y="36" width="76" height="28" rx="5" fill="#ffffff" stroke="#d8d2c8"/><text x="300" y="55" text-anchor="middle" fill="#1a1812">90%</text>
+          <rect x="344" y="36" width="76" height="28" rx="5" fill="#ffffff" stroke="#d8d2c8"/><text x="382" y="55" text-anchor="middle" fill="#1a1812">100%</text>
+        </g>
+        <text x="16" y="90" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1812">COMPARAR CONTRA:</text>
+        <rect x="16" y="98" width="215" height="30" rx="5" fill="#e87a20"/>
+        <text x="123" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#ffffff">MENSUAL</text>
+        <rect x="240" y="98" width="215" height="30" rx="5" fill="#ffffff" stroke="#d8d2c8"/>
+        <text x="347" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1a1812">SEMANAL</text>
+        <text x="16" y="152" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1a1812">MOSTRAR ALERTA:</text>
+        <rect x="16" y="160" width="448" height="26" rx="5" fill="#1a1812"/>
+        <text x="30" y="177" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">● Solo la primera vez que se pasa</text>
+        <rect x="16" y="190" width="448" height="26" rx="5" fill="#ffffff" stroke="#d8d2c8"/>
+        <text x="30" y="207" font-family="Inter, sans-serif" font-size="9.5" fill="#1a1812">○ Cada vez que registro un gasto pasado</text>
+      </svg>
+    </div>
+
+    <div class="next-nav">
+      <button class="ghost" onclick="goTo('cuentas')">‹ Anterior</button>
+      <button onclick="goTo('ingresos')">Siguiente: Ingresos ›</button>
+    </div>
+  </section>
+
+  <!-- 3. INGRESOS -->
+  <section class="view" id="view-ingresos">
+    <div class="sub-title">INGRESOS</div>
+    <p class="sub-intro">Registra de dónde entra tu dinero: sueldo, freelance, ventas, lo que sea. Igual que con gastos, puedes crear tus propias categorías de ingreso.</p>
+
+    <div class="step-block">
+      <span class="step-tag">Así se registra un ingreso</span>
+      <div class="mini-flow">
+        <span>Moneda</span><span class="sep">→</span>
+        <span>Monto</span><span class="sep">→</span>
+        <span>Categoría de ingreso</span><span class="sep">→</span>
+        <span>Cuenta a la que entra</span><span class="sep">→</span>
+        <span>Registrar</span>
+      </div>
+      <p>Puedes tener tantas categorías de ingreso como fuentes de dinero tengas: sueldo, un proyecto personal, ingresos ocasionales. Se crean igual que las de gasto.</p>
+    </div>
+
+    <div class="next-nav">
+      <button class="ghost" onclick="goTo('categorias')">‹ Anterior</button>
+      <button onclick="goTo('seguridad')">Siguiente: Seguridad ›</button>
+    </div>
+  </section>
+
+  <!-- 4. SEGURIDAD Y PRIVACIDAD -->
+  <section class="view" id="view-seguridad">
+    <div class="sub-title">SEGURIDAD Y PRIVACIDAD</div>
+    <p class="sub-intro">Si pierdes tu celular o te lo roban, esto evita que alguien vea tus montos.</p>
+
+    <div class="callout crit">
+      Actívalo ahora, no cuando ya sea tarde. Toma 10 segundos.
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Opción 1</span>
+      <h3>Desbloqueo biométrico</h3>
+      <p>Usa Face ID o huella para revelar tus saldos. Sin esto activo, cualquiera que abra la app ve tus números tal cual.</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Opción 2</span>
+      <h3>PIN de respaldo</h3>
+      <p>Un código alternativo de 4 dígitos, por si el biométrico falla o no está disponible en tu equipo.</p>
+    </div>
+
+    <div class="next-nav">
+      <button class="ghost" onclick="goTo('ingresos')">‹ Anterior</button>
+      <button onclick="goTo('cambio')">Siguiente: Cambio y transferencias ›</button>
+    </div>
+  </section>
+
+  <!-- 5. CAMBIO DE MONEDA Y TRANSFERENCIAS -->
+  <section class="view" id="view-cambio">
+    <div class="sub-title">CAMBIO DE MONEDA Y TRANSFERENCIAS</div>
+    <p class="sub-intro">Usa esto cuando cambias soles por dólares (o viceversa), o cuando mueves dinero entre tus propias cuentas.</p>
+
+    <div class="step-block">
+      <span class="step-tag">Así se registra</span>
+      <p><strong>Entrego:</strong> moneda y cuenta de la que sale el dinero, más el monto.</p>
+      <p><strong>Recibo:</strong> moneda y cuenta a la que entra el dinero.</p>
+      <p>Descripción opcional (por ejemplo, la casa de cambio) y registrar.</p>
+      <svg viewBox="0 0 480 300" style="width:100%;max-width:420px;display:block;margin:14px auto 0;border:1.5px solid #d8d2c8;border-radius:10px;background:#f2ede4;">
+        <text x="16" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1a1812">ENTREGO</text>
+        <line x1="16" y1="34" x2="464" y2="34" stroke="#d8d2c8"/>
+        <rect x="16" y="42" width="215" height="26" rx="20" fill="#1a1812"/>
+        <text x="123" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#ffffff">S/ SOLES</text>
+        <rect x="240" y="42" width="215" height="26" rx="20" fill="#ffffff" stroke="#d8d2c8"/>
+        <text x="347" y="59" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1a1812">$ DÓLARES</text>
+        <text x="16" y="90" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#8a8478">¿DE QUÉ CUENTA SALE?</text>
+        <rect x="16" y="96" width="140" height="26" rx="5" fill="#1a1812"/>
+        <text x="86" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">🏦 Banco A</text>
+        <rect x="164" y="96" width="140" height="26" rx="5" fill="#ffffff" stroke="#d8d2c8"/>
+        <text x="234" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1a1812">💵 Efectivo</text>
+        <rect x="312" y="96" width="140" height="26" rx="5" fill="#ffffff" stroke="#d8d2c8"/>
+        <text x="382" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1a1812">🏦 Banco B</text>
+        <rect x="16" y="132" width="448" height="30" rx="5" fill="#ffffff" stroke="#1a1812" stroke-width="1.5"/>
+        <text x="26" y="152" font-family="Inter, sans-serif" font-size="11" fill="#8a8478">S/ 0.00</text>
+
+        <text x="16" y="192" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#1a1812">RECIBO</text>
+        <line x1="16" y1="200" x2="464" y2="200" stroke="#d8d2c8"/>
+        <rect x="16" y="208" width="215" height="26" rx="20" fill="#2d7a4f"/>
+        <text x="123" y="225" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#ffffff">S/ SOLES</text>
+        <rect x="240" y="208" width="215" height="26" rx="20" fill="#ffffff" stroke="#d8d2c8"/>
+        <text x="347" y="225" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#1a1812">$ DÓLARES</text>
+        <text x="16" y="256" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#8a8478">¿A QUÉ CUENTA ENTRA?</text>
+        <rect x="16" y="262" width="140" height="26" rx="5" fill="#2d7a4f"/>
+        <text x="86" y="279" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">🏦 Banco A</text>
+        <rect x="164" y="262" width="140" height="26" rx="5" fill="#ffffff" stroke="#d8d2c8"/>
+        <text x="234" y="279" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1a1812">💵 Efectivo</text>
+      </svg>
+    </div>
+
+    <div class="callout">
+      Esto no es un gasto ni un ingreso: es dinero tuyo moviéndose de un lugar a otro. No afecta tu balance total, solo cómo está distribuido entre tus cuentas.
+    </div>
+
+    <div class="next-nav">
+      <button class="ghost" onclick="goTo('seguridad')">‹ Anterior</button>
+      <button onclick="goTo('prestamos')">Siguiente: Préstamos ›</button>
+    </div>
+  </section>
+
+  <!-- 6. PRÉSTAMOS -->
+  <section class="view" id="view-prestamos">
+    <div class="sub-title">PRÉSTAMOS</div>
+    <p class="sub-intro">Para cuando prestas dinero o te lo prestan a ti, con o sin interés.</p>
+
+    <div class="step-block">
+      <span class="step-tag">Dos direcciones</span>
+      <p><strong>Me prestaron:</strong> alguien te dio dinero a ti.</p>
+      <p><strong>Yo presté:</strong> tú le diste dinero a alguien más.</p>
+      <svg viewBox="0 0 560 220" style="width:100%;max-width:420px;display:block;margin:14px auto 0;">
+        <rect x="10" y="10" width="540" height="46" rx="8" fill="#ffffff" stroke="#d8d2c8" stroke-width="1.5"/>
+        <rect x="10" y="10" width="255" height="46" rx="8" fill="#f2ede4" stroke="#d8d2c8" stroke-width="1.5"/>
+        <text x="137" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#1a1812">🤝 Me prestaron</text>
+        <rect x="295" y="10" width="255" height="46" rx="8" fill="#e87a20"/>
+        <text x="422" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">💸 Yo presté</text>
+
+        <rect x="10" y="72" width="540" height="40" rx="6" fill="#ffffff" stroke="#d8d2c8" stroke-width="1.5"/>
+        <text x="24" y="97" font-family="Inter, sans-serif" font-size="12" fill="#8a8478">👤 Nombre de la persona</text>
+
+        <rect x="10" y="122" width="120" height="40" rx="6" fill="#e87a20"/>
+        <text x="70" y="147" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">S/ 000.00</text>
+        <rect x="140" y="122" width="200" height="40" rx="6" fill="#ffffff" stroke="#d8d2c8" stroke-width="1.5"/>
+        <text x="240" y="147" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#8a8478">Monto</text>
+
+        <rect x="350" y="122" width="200" height="40" rx="6" fill="#1a1812"/>
+        <text x="450" y="141" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#f2ede4">¿Con interés?</text>
+        <text x="450" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Sí, mensual 5%</text>
+
+        <rect x="10" y="172" width="540" height="34" rx="6" fill="#eef6ef" stroke="#2d7a4f" stroke-width="1.5"/>
+        <text x="280" y="193" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1e5c39">Nota opcional · Fecha de inicio</text>
+      </svg>
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Si prestaste tú</span>
+      <p>Nombre de la persona, monto y moneda, si tiene interés (con la tasa, y si se calcula mensual o sobre el total, más las cuotas), nota opcional, y registrar.</p>
+    </div>
+
+    <div class="step-block">
+      <span class="step-tag">Si te prestaron a ti</span>
+      <p>Nombre de quién te prestó, monto y moneda, si tiene interés, nota opcional, fecha de inicio, y registrar.</p>
+    </div>
+
+    <div class="callout">
+      Un préstamo no es un gasto tuyo definitivo. Separarlo bien es justo lo que hace que tu balance no mienta sobre cuánto es realmente tuyo.
+    </div>
+
+    <div class="next-nav">
+      <button class="ghost" onclick="goTo('cambio')">‹ Anterior</button>
+      <button onclick="goHub()">Volver al menú ✓</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const titles = {
+    hub: '', cuentas: 'CUENTAS', categorias: 'CATEGORÍAS',
+    ingresos: 'INGRESOS', seguridad: 'SEGURIDAD', cambio: 'CAMBIO', prestamos: 'PRÉSTAMOS'
+  };
+  function goTo(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + id).classList.add('active');
+    document.getElementById('headerTitle').textContent = titles[id];
+    document.getElementById('backBtn').disabled = false;
+    window.scrollTo(0,0);
+  }
+  function goHub() {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-hub').classList.add('active');
+    document.getElementById('headerTitle').textContent = '';
+    document.getElementById('backBtn').disabled = true;
+    window.scrollTo(0,0);
+  }
+</script>
+
+</body>
+</html>
