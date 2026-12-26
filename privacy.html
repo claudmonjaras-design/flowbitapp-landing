@@ -4,231 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
-  <title>Política de Privacidad — Flowbit</title>
-  <meta name="description" content="Política de privacidad de Flowbit — Personal Finance Tracker">
+  <title>Política de Privacidad | Flowbit</title>
+  <meta name="description" content="Política de privacidad de Flowbit">
+  <link rel="icon" href="/icon.png">
+  <link rel="apple-touch-icon" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Bebas+Neue&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --cream: #f2ede4;
-      --ink: #1a1812;
-      --red: #d42b1e;
-      --orange: #e87a20;
-      --green: #2d7a4f;
-      --muted: #8a8478;
-      --border: #d8d2c8;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.7;
-    }
-
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: var(--cream);
-      border-bottom: 1.5px solid var(--border);
-      padding: 0 24px;
-      height: 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 22px;
-      color: var(--red);
-      letter-spacing: 0.05em;
-      text-decoration: none;
-    }
-
-    .nav-logo span {
-      color: var(--ink);
-      font-size: 11px;
-      font-family: 'Inter', sans-serif;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      display: block;
-      margin-top: -4px;
-    }
-
-    .nav-back {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    .nav-back:hover { color: var(--ink); }
-
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 96px 24px 64px;
-    }
-
-    .header {
-      margin-bottom: 48px;
-      padding-bottom: 32px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .header-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .header h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(48px, 10vw, 72px);
-      line-height: 0.95;
-      color: var(--red);
-      margin-bottom: 16px;
-    }
-
-    .header-meta {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .highlight-box {
-      background: white;
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 48px;
-    }
-
-    .highlight-box h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 22px;
-      color: var(--green);
-      margin-bottom: 12px;
-      letter-spacing: 0.03em;
-    }
-
-    .highlight-box p {
-      font-size: 15px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .highlight-box ul {
-      margin-top: 12px;
-      padding-left: 20px;
-    }
-
-    .highlight-box ul li {
-      font-size: 14px;
-      margin-bottom: 6px;
-      color: var(--ink);
-    }
-
-    section {
-      margin-bottom: 40px;
-    }
-
-    h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 26px;
-      color: var(--ink);
-      letter-spacing: 0.03em;
-      margin-bottom: 16px;
-      padding-top: 8px;
-    }
-
-    h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 8px;
-      margin-top: 20px;
-    }
-
-    p {
-      font-size: 15px;
-      color: #3a3630;
-      margin-bottom: 12px;
-    }
-
-    ul {
-      padding-left: 20px;
-      margin-bottom: 12px;
-    }
-
-    ul li {
-      font-size: 15px;
-      color: #3a3630;
-      margin-bottom: 6px;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1.5px solid var(--border);
-      margin: 40px 0;
-    }
-
-    .contact-box {
-      background: var(--ink);
-      color: var(--cream);
-      border-radius: 12px;
-      padding: 28px;
-      margin-top: 48px;
-    }
-
-    .contact-box h2 {
-      color: var(--red);
-      margin-bottom: 12px;
-    }
-
-    .contact-box p {
-      color: rgba(242,237,228,0.8);
-      margin-bottom: 8px;
-    }
-
-    .contact-box a {
-      color: var(--orange);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    footer {
-      text-align: center;
-      padding: 32px 24px;
-      border-top: 1.5px solid var(--border);
-      margin-top: 64px;
-    }
-
-    footer .footer-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 20px;
-      color: var(--red);
-      margin-bottom: 8px;
-    }
-
-    footer p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    footer a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
-    footer a:hover { color: var(--ink); }
+    :root { --ink: #1a1812; --grey: #5c5a54; --line: #dedcd6; --red: #c9281c; }
+    body { font: 400 17px/1.65 Archivo, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    nav { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--line); height: 68px; padding: 0 max(24px, calc((100vw - 720px) / 2)); display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font: 400 30px/1 "Bebas Neue", Archivo, sans-serif; letter-spacing: 0.03em; color: var(--red); text-decoration: none; padding-top: 3px; }
+    .nav-back { font-size: 16px; }
+    .container { max-width: 768px; margin: 0 auto; padding: 72px 24px 80px; }
+    h1, h2 { font-stretch: 88%; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+    h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.05; }
+    h2 { font-size: 25px; line-height: 1.2; margin-bottom: 12px; }
+    h3 { font-size: 18px; font-weight: 650; margin: 24px 0 6px; }
+    .header-meta { color: var(--grey); font-size: 15px; margin-top: 16px; }
+    .highlight-box { margin: 44px 0 56px; padding: 28px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+    section { margin-bottom: 48px; }
+    p + p, ul + p { margin-top: 12px; }
+    ul { padding-left: 20px; margin: 10px 0; }
+    li { margin-bottom: 7px; }
+    strong { font-weight: 650; }
+    .contact-box { padding: 28px 0; border-top: 1px solid var(--line); }
+    footer { border-top: 1px solid var(--line); padding: 36px 24px 48px; text-align: center; font-size: 15px; color: var(--grey); }
+    .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; }
+    .links a { min-height: 40px; display: inline-flex; align-items: center; }
+    @media (max-width: 640px) { nav { padding: 0 20px; height: 62px; } .container { padding: 44px 20px 64px; } }
   </style>
 </head>
 <body>
@@ -236,17 +44,15 @@
 <nav>
   <a href="/" class="nav-logo">
     FLOWBIT
-    <span>PERSONAL FINANCE</span>
   </a>
-  <a href="/" class="nav-back">← Volver al inicio</a>
+  <a href="/" class="nav-back">Volver al inicio</a>
 </nav>
 
 <div class="container">
 
   <div class="header">
-    <div class="header-label">Legal</div>
-    <h1>POLÍTICA DE<br>PRIVACIDAD</h1>
-    <p class="header-meta">Última actualización: diciembre de 2026 &nbsp;·&nbsp; Versión 1.2 &nbsp;·&nbsp; Aplicable a: flowbitapp.com y app.flowbitapp.com</p>
+    <h1>Política de privacidad</h1>
+    <p class="header-meta">Última actualización: diciembre de 2026. Versión 1.2. Aplica a flowbitapp.com y app.flowbitapp.com.</p>
   </div>
 
   <div class="highlight-box">
@@ -266,14 +72,10 @@
     <p>Esta política aplica a la aplicación en <strong>app.flowbitapp.com</strong> y al sitio web <strong>flowbitapp.com</strong>, sin importar el país desde el que entres.</p>
   </section>
 
-  <hr class="divider">
-
   <section>
     <h2>2. Edad mínima</h2>
     <p>Flowbit es solo para personas mayores de <strong>18 años</strong>. Si detectamos que una cuenta pertenece a un menor de edad, le quitaremos el acceso.</p>
   </section>
-
-  <hr class="divider">
 
   <section>
     <h2>3. Qué datos tratamos y dónde se guardan</h2>
@@ -299,8 +101,6 @@
     <p>Los servicios que alojan Flowbit pueden registrar datos técnicos, como tu dirección IP y tu navegador, para funcionar y protegerse de abusos.</p>
   </section>
 
-  <hr class="divider">
-
   <section>
     <h2>4. Permisos de Google y cómo los usamos</h2>
     <p>Flowbit pide permiso para trabajar con hojas de cálculo y archivos de tu Google Drive. Lo usa únicamente para:</p>
@@ -316,8 +116,6 @@
     <p>No usamos los datos de Google para publicidad, no los vendemos y no los usamos para entrenar modelos de inteligencia artificial. Ninguna persona de Flowbit los lee, salvo que tú nos lo pidas para ayudarte, sea necesario por seguridad o lo exija la ley.</p>
   </section>
 
-  <hr class="divider">
-
   <section>
     <h2>5. Para qué usamos tus datos</h2>
     <ul>
@@ -329,8 +127,6 @@
       <li>Responder tus consultas y proteger el servicio</li>
     </ul>
   </section>
-
-  <hr class="divider">
 
   <section>
     <h2>6. Servicios que nos ayudan a operar</h2>
@@ -346,8 +142,6 @@
     <p>Estos proveedores pueden procesar datos fuera del Perú. Fuera de ellos, solo entregaríamos datos si la ley nos obliga.</p>
   </section>
 
-  <hr class="divider">
-
   <section>
     <h2>7. Cuánto tiempo los guardamos</h2>
     <ul>
@@ -357,8 +151,6 @@
       <li><strong>Copia en tu navegador:</strong> se borra al cerrar sesión.</li>
     </ul>
   </section>
-
-  <hr class="divider">
 
   <section>
     <h2>8. Tus derechos</h2>
@@ -372,29 +164,21 @@
     <p>Si no quedas conforme con nuestra respuesta, puedes acudir a la Autoridad Nacional de Protección de Datos Personales del Perú.</p>
   </section>
 
-  <hr class="divider">
-
   <section>
     <h2>9. Seguridad</h2>
     <p>Las comunicaciones de Flowbit van cifradas con HTTPS. El permiso de acceso de Google es temporal y se guarda en tu navegador hasta que cierras sesión.</p>
     <p>Tu información financiera depende también de la seguridad de tu cuenta de Google y de tu dispositivo. Te recomendamos activar la verificación en dos pasos y cerrar sesión en equipos compartidos.</p>
   </section>
 
-  <hr class="divider">
-
   <section>
     <h2>10. Almacenamiento en tu navegador</h2>
     <p>Flowbit usa el almacenamiento local de tu navegador para tu sesión, tus preferencias y la copia de tus datos. No usamos cookies de publicidad ni herramientas de analítica en la app.</p>
   </section>
 
-  <hr class="divider">
-
   <section>
     <h2>11. Cambios a esta política</h2>
     <p>Si hacemos un cambio importante, te lo mostraremos dentro de la app antes de que sigas usándola. La fecha del inicio indica la versión vigente.</p>
   </section>
-
-  <hr class="divider">
 
   <section>
     <h2>12. Ley aplicable</h2>
@@ -402,24 +186,17 @@
   </section>
 
   <div class="contact-box">
-    <h2>¿PREGUNTAS SOBRE PRIVACIDAD?</h2>
+    <h2>¿Preguntas sobre privacidad?</h2>
     <p>Escríbenos si tienes una duda, solicitud o reclamo sobre tus datos personales:</p>
-    <p>📧 <a href="mailto:team@flowbitapp.com">team@flowbitapp.com</a></p>
-    <p style="margin-top:12px; font-size:13px;">Responderemos en un plazo máximo de 15 días hábiles.</p>
+    <p><a href="mailto:team@flowbitapp.com">team@flowbitapp.com</a></p>
+    <p style="margin-top:12px;">Responderemos en un plazo máximo de 15 días hábiles.</p>
   </div>
 
 </div>
 
 <footer>
-  <div class="footer-logo">FLOWBIT</div>
-  <p>
-    <a href="/">Inicio</a> &nbsp;·&nbsp;
-    <a href="/privacy">Privacidad</a> &nbsp;·&nbsp;
-    <a href="/terms">Términos</a> &nbsp;·&nbsp;
-    <a href="https://app.flowbitapp.com">Abrir app</a> &nbsp;·&nbsp;
-    <a href="mailto:team@flowbitapp.com">Contacto</a>
-  </p>
-  <p style="margin-top:8px;">© Flowbit 2026 — Personal Finance Tracker · Perú</p>
+  <p class="links"><a href="/">Inicio</a> <a href="/privacy">Privacidad</a> <a href="/terms">Términos</a> <a href="https://app.flowbitapp.com">Abrir Flowbit</a> <a href="mailto:team@flowbitapp.com">Contacto</a></p>
+  <p>© 2026 Flowbit</p>
 </footer>
 
 </body>
